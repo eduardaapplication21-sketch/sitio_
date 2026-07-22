@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sítio Lugar de Paz — Horti-fruit Orgânico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-escuro: #1a3d1f;
+    --verde-medio: #2e6b35;
+    --verde-vivo: #4a9e52;
+    --verde-claro: #7ec47f;
+    --amarelo-sol: #e8c84a;
+    --laranja-terra: #c97c3a;
+    --bege: #f4ede0;
+    --bege-escuro: #e8d9c0;
+    --creme: #fdf8f0;
+    --texto: #1a1a1a;
+    --branco: #ffffff;
+    --vermelho: #e05252;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Nunito',sans-serif; background:var(--creme); color:var(--texto); overflow-x:hidden; }
+
+  /* HERO */
+  .hero { background:var(--verde-escuro); background-image:radial-gradient(ellipse at 20% 50%,rgba(74,158,82,.25) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(232,200,74,.15) 0%,transparent 50%); position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; bottom:-2px; left:0; right:0; height:60px; background:var(--creme); clip-path:ellipse(55% 100% at 50% 100%); }
+  .nav { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .nav-logo { display:flex; align-items:center; gap:10px; }
+  .logo-circle { width:48px; height:48px; background:var(--verde-vivo); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; border:2px solid var(--amarelo-sol); flex-shrink:0; }
+  .logo-text { font-family:'Playfair Display',serif; color:var(--branco); line-height:1.1; font-size:15px; }
+  .logo-text span { display:block; font-size:10px; color:var(--verde-claro); font-family:'Nunito',sans-serif; font-weight:600; letter-spacing:2px; text-transform:uppercase; }
+  .nav-admin-btn { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.7); padding:7px 14px; border-radius:20px; font-size:12px; font-weight:700; cursor:pointer; font-family:'Nunito',sans-serif; }
+  .hero-content { padding:32px 20px 80px; text-align:center; }
+  .hero-tag { display:inline-block; background:var(--amarelo-sol); color:var(--verde-escuro); font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:5px 14px; border-radius:20px; margin-bottom:14px; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(26px,7vw,50px); color:var(--branco); line-height:1.15; margin-bottom:12px; }
+  .hero h1 em { font-style:italic; color:var(--verde-claro); }
+  .hero p { color:rgba(255,255,255,.7); font-size:14px; max-width:360px; margin:0 auto 20px; line-height:1.6; }
+  .hero-chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .chip { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.85); padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600; }
+  .delivery-banner { background:var(--laranja-terra); color:var(--branco); text-align:center; padding:12px 16px; font-size:13px; font-weight:700; }
+
+  /* SECTIONS */
+  .section { padding:28px 16px 0; max-width:600px; margin:0 auto; }
+  .section-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .section-icon { width:36px; height:36px; background:var(--verde-medio); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+  .section-title { font-family:'Playfair Display',serif; font-size:20px; color:var(--verde-escuro); font-weight:700; }
+  .section-line { flex:1; height:2px; background:linear-gradient(to right,var(--verde-claro),transparent); }
+
+  /* PRODUCT CARDS */
+  .products-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px; }
+  .product-card { background:var(--branco); border-radius:16px; padding:14px 12px; border:1.5px solid var(--bege-escuro); transition:all .2s; position:relative; overflow:hidden; }
+  .product-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(to right,var(--verde-vivo),var(--amarelo-sol)); opacity:0; transition:opacity .2s; }
+  .product-card.added { border-color:var(--verde-vivo); }
+  .product-card.added::before { opacity:1; }
+  .product-emoji { font-size:28px; margin-bottom:8px; display:block; }
+  .product-name { font-size:13px; font-weight:700; color:var(--verde-escuro); line-height:1.3; margin-bottom:2px; }
+  .product-unit { font-size:11px; color:#888; margin-bottom:8px; }
+  .product-bottom { display:flex; align-items:center; justify-content:space-between; }
+  .product-price { font-size:15px; font-weight:800; color:var(--verde-medio); }
+  .btn-add { width:30px; height:30px; background:var(--verde-vivo); border:none; border-radius:8px; color:white; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .15s; flex-shrink:0; }
+  .btn-add:active { background:var(--verde-escuro); }
+  .badge-new { position:absolute; top:8px; right:8px; background:var(--laranja-terra); color:white; font-size:9px; font-weight:800; padding:2px 6px; border-radius:6px; text-transform:uppercase; }
+  .empty-category { text-align:center; padding:24px; color:#bbb; font-size:13px; font-style:italic; grid-column:1/-1; }
+
+  /* CART FAB */
+  .cart-fab { position:fixed; bottom:24px; right:20px; width:60px; height:60px; background:var(--verde-escuro); border:3px solid var(--amarelo-sol); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; cursor:pointer; box-shadow:0 4px 20px rgba(0,0,0,.3); z-index:100; }
+  .cart-count { position:absolute; top:-4px; right:-4px; background:var(--laranja-terra); color:white; width:22px; height:22px; border-radius:50%; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; border:2px solid var(--creme); }
+  .cart-count.hidden { display:none; }
+
+  /* OVERLAYS */
+  .overlay { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:200; opacity:0; pointer-events:none; transition:opacity .3s; }
+  .overlay.show { opacity:1; pointer-events:all; }
+
+  /* CART DRAWER */
+  .cart-drawer { position:fixed; bottom:0; left:0; right:0; background:var(--creme); border-radius:24px 24px 0 0; z-index:300; transform:translateY(100%); transition:transform .35s cubic-bezier(.32,.72,0,1); max-height:85vh; display:flex; flex-direction:column; }
+  .cart-drawer.show { transform:translateY(0); }
+  .drawer-handle { width:40px; height:4px; background:#ccc; border-radius:2px; margin:12px auto 0; }
+  .drawer-header { padding:16px 20px 12px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--bege-escuro); }
+  .drawer-title { font-family:'Playfair Display',serif; font-size:20px; color:var(--verde-escuro); }
+  .btn-close { background:var(--bege-escuro); border:none; width:32px; height:32px; border-radius:50%; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .cart-items { flex:1; overflow-y:auto; padding:12px 20px; }
+  .cart-empty { text-align:center; padding:40px 20px; color:#aaa; }
+  .cart-empty span { font-size:48px; display:block; margin-bottom:12px; }
+  .cart-item { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--bege-escuro); }
+  .cart-item-emoji { font-size:24px; flex-shrink:0; }
+  .cart-item-info { flex:1; min-width:0; }
+  .cart-item-name { font-size:13px; font-weight:700; color:var(--verde-escuro); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cart-item-price { font-size:13px; color:var(--verde-medio); font-weight:600; }
+  .cart-item-controls { display:flex; align-items:center; gap:6px; }
+  .qty-btn { width:26px; height:26px; border-radius:8px; border:1.5px solid var(--bege-escuro); background:var(--branco); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .qty-num { font-size:15px; font-weight:800; min-width:20px; text-align:center; }
+  .cart-footer { padding:14px 20px 28px; border-top:1px solid var(--bege-escuro); background:var(--branco); }
+  .cart-total-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .cart-total-label { font-size:14px; color:#666; font-weight:600; }
+  .cart-total-value { font-size:22px; font-weight:800; color:var(--verde-escuro); }
+  .btn-checkout { width:100%; background:var(--verde-escuro); color:white; border:none; padding:16px; border-radius:14px; font-size:16px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; font-family:'Nunito',sans-serif; }
+
+  /* ORDER MODAL */
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:400; display:flex; align-items:flex-end; opacity:0; pointer-events:none; transition:opacity .3s; }
+  .modal-overlay.show { opacity:1; pointer-events:all; }
+  .modal { background:var(--creme); border-radius:24px 24px 0 0; width:100%; padding:20px 20px 36px; transform:translateY(100%); transition:transform .35s cubic-bezier(.32,.72,0,1); max-height:90vh; overflow-y:auto; }
+  .modal-overlay.show .modal { transform:translateY(0); }
+  .modal-handle { width:40px; height:4px; background:#ccc; border-radius:2px; margin:0 auto 16px; }
+  .modal h2 { font-family:'Playfair Display',serif; font-size:22px; color:var(--verde-escuro); margin-bottom:4px; }
+  .modal p.subtitle { font-size:13px; color:#888; margin-bottom:20px; }
+  .form-group { margin-bottom:14px; }
+  .form-group label { display:block; font-size:12px; font-weight:800; color:var(--verde-escuro); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+  .form-group input, .form-group textarea, .form-group select { width:100%; padding:13px 14px; border:1.5px solid var(--bege-escuro); border-radius:12px; font-size:15px; font-family:'Nunito',sans-serif; background:var(--branco); color:var(--texto); outline:none; transition:border-color .2s; -webkit-appearance:none; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--verde-vivo); }
+  .form-group textarea { resize:none; height:80px; }
+  .btn-send { width:100%; background:#25D366; color:white; border:none; padding:16px; border-radius:14px; font-size:16px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:8px; font-family:'Nunito',sans-serif; }
+  .btn-cancel { width:100%; background:transparent; color:#888; border:none; padding:12px; font-size:14px; cursor:pointer; font-family:'Nunito',sans-serif; }
+
+  /* FOOTER */
+  .footer { background:var(--verde-escuro); color:rgba(255,255,255,.7); text-align:center; padding:32px 20px; margin-top:48px; }
+  .footer-logo { font-family:'Playfair Display',serif; font-size:20px; color:var(--branco); margin-bottom:8px; }
+  .footer p { font-size:13px; line-height:1.8; }
+  .footer a { color:var(--verde-claro); text-decoration:none; font-weight:700; }
+  .footer-divider { border:none; border-top:1px solid rgba(255,255,255,.1); margin:20px 0; }
+  .spacer { height:100px; }
+
+  /* TOAST */
+  .toast { position:fixed; bottom:100px; left:50%; transform:translateX(-50%); background:var(--verde-escuro); color:white; padding:10px 20px; border-radius:20px; font-size:13px; font-weight:700; z-index:999; border:1px solid var(--verde-vivo); opacity:0; transition:opacity .3s; white-space:nowrap; pointer-events:none; }
+  .toast.show { opacity:1; }
+
+  /* ADMIN LOGIN */
+  .admin-login-overlay { position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:700; display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; pointer-events:none; transition:opacity .3s; }
+  .admin-login-overlay.show { opacity:1; pointer-events:all; }
+  .admin-login-box { background:var(--branco); border-radius:20px; padding:28px 24px; width:100%; max-width:340px; }
+  .admin-login-box h3 { font-family:'Playfair Display',serif; font-size:20px; color:var(--verde-escuro); margin-bottom:4px; }
+  .admin-login-box p { font-size:13px; color:#888; margin-bottom:20px; }
+  .admin-login-box input { width:100%; padding:13px 14px; border:1.5px solid var(--bege-escuro); border-radius:12px; font-size:15px; font-family:'Nunito',sans-serif; outline:none; margin-bottom:12px; }
+  .admin-login-box input:focus { border-color:var(--verde-vivo); }
+  .btn-login { width:100%; background:var(--verde-escuro); color:white; border:none; padding:14px; border-radius:12px; font-size:15px; font-weight:800; cursor:pointer; font-family:'Nunito',sans-serif; margin-bottom:8px; }
+  .btn-login-cancel { width:100%; background:transparent; color:#888; border:none; padding:10px; font-size:14px; cursor:pointer; font-family:'Nunito',sans-serif; }
+  .login-error { color:var(--vermelho); font-size:13px; text-align:center; margin-bottom:10px; display:none; }
+  .login-error.show { display:block; }
+
+  /* ADMIN PANEL */
+  .admin-panel { position:fixed; inset:0; background:#edf2ed; z-index:800; overflow-y:auto; transform:translateX(100%); transition:transform .35s cubic-bezier(.32,.72,0,1); }
+  .admin-panel.show { transform:translateX(0); }
+  .admin-topbar { background:var(--verde-escuro); padding:16px 20px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10; }
+  .admin-topbar h2 { font-family:'Playfair Display',serif; font-size:18px; color:var(--branco); }
+  .admin-topbar small { font-size:11px; color:var(--verde-claro); display:block; }
+  .btn-exit-admin { background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.25); color:white; padding:7px 14px; border-radius:20px; font-size:12px; font-weight:700; cursor:pointer; font-family:'Nunito',sans-serif; }
+  .admin-content { padding:20px 16px; max-width:600px; margin:0 auto; }
+  .admin-section { background:var(--branco); border-radius:16px; margin-bottom:16px; overflow:hidden; border:1px solid var(--bege-escuro); }
+  .admin-section-header { padding:13px 16px; background:var(--verde-escuro); display:flex; align-items:center; justify-content:space-between; }
+  .admin-section-header h3 { font-size:14px; font-weight:800; color:var(--branco); }
+  .btn-add-product { background:var(--amarelo-sol); border:none; color:var(--verde-escuro); padding:6px 14px; border-radius:20px; font-size:12px; font-weight:800; cursor:pointer; font-family:'Nunito',sans-serif; }
+  .admin-product-row { display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--bege-escuro); }
+  .admin-product-row:last-child { border-bottom:none; }
+  .admin-prod-emoji { font-size:22px; flex-shrink:0; }
+  .admin-prod-info { flex:1; min-width:0; }
+  .admin-prod-name { font-size:13px; font-weight:700; color:var(--verde-escuro); }
+  .admin-prod-sub { font-size:11px; color:#888; }
+  .admin-prod-price { font-size:14px; font-weight:800; color:var(--verde-medio); margin-right:4px; white-space:nowrap; }
+  .admin-row-btns { display:flex; gap:6px; flex-shrink:0; }
+  .btn-edit-prod { background:var(--bege-escuro); border:none; width:30px; height:30px; border-radius:8px; cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; }
+  .btn-del-prod { background:#fde8e8; border:none; width:30px; height:30px; border-radius:8px; cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; }
+  .admin-empty { padding:20px; text-align:center; color:#bbb; font-size:13px; font-style:italic; }
+  .admin-reset-btn { display:block; width:100%; max-width:600px; margin:0 auto 32px; background:transparent; border:1.5px solid #ccc; color:#999; padding:12px; border-radius:12px; font-size:13px; cursor:pointer; font-family:'Nunito',sans-serif; }
+
+  /* PRODUCT FORM */
+  .prod-form-overlay { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:900; display:flex; align-items:flex-end; opacity:0; pointer-events:none; transition:opacity .3s; }
+  .prod-form-overlay.show { opacity:1; pointer-events:all; }
+  .prod-form { background:var(--creme); border-radius:24px 24px 0 0; width:100%; padding:20px 20px 36px; transform:translateY(100%); transition:transform .35s cubic-bezier(.32,.72,0,1); max-height:92vh; overflow-y:auto; }
+  .prod-form-overlay.show .prod-form { transform:translateY(0); }
+  .prod-form h3 { font-family:'Playfair Display',serif; font-size:20px; color:var(--verde-escuro); margin-bottom:16px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .btn-save-prod { width:100%; background:var(--verde-escuro); color:white; border:none; padding:15px; border-radius:14px; font-size:15px; font-weight:800; cursor:pointer; font-family:'Nunito',sans-serif; margin-top:8px; }
+  .btn-cancel-prod { width:100%; background:transparent; color:#888; border:none; padding:10px; font-size:14px; cursor:pointer; font-family:'Nunito',sans-serif; }
+  .toggle-row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-top:1px solid var(--bege-escuro); margin-top:6px; }
+  .toggle-label { font-size:13px; font-weight:700; color:var(--verde-escuro); }
+  .toggle { width:44px; height:24px; background:#ddd; border-radius:12px; position:relative; cursor:pointer; transition:background .2s; border:none; flex-shrink:0; }
+  .toggle.on { background:var(--verde-vivo); }
+  .toggle::after { content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; background:white; border-radius:50%; transition:left .2s; }
+  .toggle.on::after { left:23px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="logo-circle">🌿</div>
+      <div class="logo-text">
+        Sítio Lugar de Paz
+        <span>Horti-fruit Orgânico</span>
+      </div>
+    </div>
+    <button class="nav-admin-btn" onclick="openAdminLogin()">⚙️ Admin</button>
+  </nav>
+  <div class="hero-content">
+    <div class="hero-tag">🌱 Agricultura Familiar</div>
+    <h1>Do campo<br>pra <em>sua mesa</em></h1>
+    <p>Produtos frescos e artesanais cultivados com práticas agro-sustentáveis em Paty do Alferes - RJ</p>
+    <div class="hero-chips">
+      <span class="chip">🥬 Hortifruti</span>
+      <span class="chip">🥚 Ovos Caipira</span>
+      <span class="chip">🍯 Mel & Própolis</span>
+      <span class="chip">🧊 Congelados</span>
+    </div>
+  </div>
+</header>
+
+<div class="delivery-banner">🚚 Entregas para Nova Iguaçu, Paty do Alferes e regiões próximas</div>
+
+<div id="loja-container"></div>
+<div class="spacer"></div>
+
+<footer class="footer">
+  <div class="footer-logo">🌿 Sítio Lugar de Paz</div>
+  <p>Paty do Alferes - RJ</p>
+  <hr class="footer-divider">
+  <p>📱 WhatsApp: <a href="https://wa.me/5524981306081">24 98130-6081</a><br>📸 Instagram: <a href="https://instagram.com/sitiolugardepaz_" target="_blank">@sitiolugardepaz_</a></p>
+  <hr class="footer-divider">
+  <p style="font-size:11px;opacity:.5;">Cultivamos um ambiente com práticas Agro Sustentáveis 💚</p>
+</footer>
+
+<!-- CART FAB -->
+<div class="cart-fab" onclick="openCart()">
+  🛒
+  <div class="cart-count hidden" id="cart-count">0</div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cart-drawer">
+  <div class="drawer-handle"></div>
+  <div class="drawer-header">
+    <div class="drawer-title">Meu Carrinho 🛒</div>
+    <button class="btn-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total do pedido</span>
+      <span class="cart-total-value" id="cart-total">R$ 0,00</span>
+    </div>
+    <button class="btn-checkout" onclick="openOrder()">📋 Finalizar Pedido</button>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2>Finalizar Pedido</h2>
+    <p class="subtitle">Preencha para receber via WhatsApp</p>
+    <div class="form-group"><label>Seu Nome</label><input type="text" id="f-nome" placeholder="Ex: Maria Silva"></div>
+    <div class="form-group"><label>WhatsApp</label><input type="tel" id="f-whats" placeholder="(21) 99999-9999"></div>
+    <div class="form-group"><label>Endereço de Entrega</label><input type="text" id="f-end" placeholder="Rua, número, bairro, cidade"></div>
+    <div class="form-group"><label>Observações (opcional)</label><textarea id="f-obs" placeholder="Alguma observação sobre o pedido?"></textarea></div>
+    <button class="btn-send" onclick="sendOrder()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Enviar Pedido via WhatsApp
+    </button>
+    <button class="btn-cancel" onclick="closeOrder()">Cancelar</button>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="admin-login-overlay" id="admin-login-overlay">
+  <div class="admin-login-box">
+    <h3>🔐 Área Admin</h3>
+    <p>Digite a senha para gerenciar os produtos</p>
+    <div class="login-error" id="login-error">Senha incorreta. Tente novamente.</div>
+    <input type="password" id="admin-pass-input" placeholder="Senha" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="btn-login" onclick="doLogin()">Entrar</button>
+    <button class="btn-login-cancel" onclick="closeAdminLogin()">Cancelar</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="admin-panel">
+  <div class="admin-topbar">
+    <div>
+      <h2>⚙️ Painel Admin</h2>
+      <small>Sítio Lugar de Paz</small>
+    </div>
+    <button class="btn-exit-admin" onclick="exitAdmin()">← Voltar à loja</button>
+  </div>
+  <div class="admin-content" id="admin-content"></div>
+</div>
+
+<!-- PRODUCT FORM -->
+<div class="prod-form-overlay" id="prod-form-overlay">
+  <div class="prod-form">
+    <div class="modal-handle"></div>
+    <h3 id="prod-form-title">Novo Produto</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Emoji</label>
+        <input type="text" id="pf-emoji" placeholder="🥬" maxlength="4">
+      </div>
+      <div class="form-group">
+        <label>Preço (R$)</label>
+        <input type="number" id="pf-preco" placeholder="0.00" step="0.01" min="0">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Nome do Produto</label>
+      <input type="text" id="pf-nome" placeholder="Ex: Couve">
+    </div>
+    <div class="form-group">
+      <label>Unidade / Quantidade</label>
+      <input type="text" id="pf-unit" placeholder="Ex: maço, 500g, por kg">
+    </div>
+    <div class="form-group">
+      <label>Categoria</label>
+      <select id="pf-cat">
+        <option value="horti">🥬 Hortifruti</option>
+        <option value="novo">🚨 Novidades</option>
+        <option value="lati">🧀 Laticínios</option>
+        <option value="cong">🧊 Congelados</option>
+        <option value="mel">🍯 Mel & Própolis</option>
+        <option value="ovos">🥚 Ovos Caipira</option>
+      </select>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">🚨 Marcar como Novidade</span>
+      <button class="toggle" id="pf-new-toggle" onclick="toggleNew()"></button>
+    </div>
+    <button class="btn-save-prod" onclick="saveProduct()">✅ Salvar Produto</button>
+    <button class="btn-cancel-prod" onclick="closeProdForm()">Cancelar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONFIGURAÇÃO ──────────────────────────────────────────
+const ADMIN_PASSWORD = 'sitio2024'; // <- mude a senha aqui!
+const WHATSAPP_NUM   = '5524981306081';
+
+const CATEGORIAS = [
+  { id:'horti', label:'Hortifruti',    icon:'🥬' },
+  { id:'novo',  label:'Novidades',     icon:'🚨' },
+  { id:'lati',  label:'Laticínios',    icon:'🧀' },
+  { id:'cong',  label:'Congelados',    icon:'🧊' },
+  { id:'mel',   label:'Mel & Própolis',icon:'🍯' },
+  { id:'ovos',  label:'Ovos Caipira',  icon:'🥚' },
+];
+
+const PRODUTOS_DEFAULT = [
+  {id:'maracuja',   cat:'horti',emoji:'🟡',nome:'Maracujá',              unit:'por kg',         preco:10.00},
+  {id:'berinjela',  cat:'horti',emoji:'🍆',nome:'Berinjela',             unit:'500g',           preco:3.00},
+  {id:'abobora',    cat:'horti',emoji:'🎃',nome:'Abóbora Branca',        unit:'por kg',         preco:4.00},
+  {id:'louro',      cat:'horti',emoji:'🌿',nome:'Louro',                 unit:'maço',           preco:2.00},
+  {id:'quiabo',     cat:'horti',emoji:'🟢',nome:'Quiabo',                unit:'400g',           preco:5.00},
+  {id:'couve',      cat:'horti',emoji:'🥬',nome:'Couve',                 unit:'maço',           preco:3.00},
+  {id:'hortela',    cat:'horti',emoji:'🌱',nome:'Hortelã',               unit:'maço',           preco:2.00},
+  {id:'cheiroverde',cat:'horti',emoji:'🌿',nome:'Cheiro Verde',          unit:'maço',           preco:3.00},
+  {id:'salsa',      cat:'horti',emoji:'🌿',nome:'Salsa',                 unit:'maço',           preco:3.00},
+  {id:'cebolinha',  cat:'horti',emoji:'🧅',nome:'Cebolinha',             unit:'maço',           preco:3.00},
+  {id:'coentro',    cat:'horti',emoji:'🌿',nome:'Coentro',               unit:'maço',           preco:3.00},
+  {id:'cidreira',   cat:'horti',emoji:'🍃',nome:'Erva Cidreira',         unit:'maço',           preco:2.00},
+  {id:'taioba',     cat:'horti',emoji:'🌿',nome:'Taioba',                unit:'maço',           preco:3.00},
+  {id:'abacate',    cat:'novo', emoji:'🥑',nome:'Abacate',               unit:'por unidade',    preco:3.00, isNew:true},
+  {id:'queijo',     cat:'lati', emoji:'🧀',nome:'Queijo Minas Frescal',  unit:'unidade',        preco:30.00},
+  {id:'leite',      cat:'lati', emoji:'🥛',nome:'Leite Puro Congelado',  unit:'garrafa 2L',     preco:12.00},
+  {id:'exttomate',  cat:'cong', emoji:'🍅',nome:'Extrato de Tomate Caseiro',unit:'450g',        preco:8.00},
+  {id:'polpagoiaba',cat:'cong', emoji:'🍈',nome:'Polpa de Goiaba',       unit:'500ml',          preco:10.00},
+  {id:'polpamaracuja',cat:'cong',emoji:'🟡',nome:'Polpa de Maracujá',    unit:'500ml',          preco:15.00},
+  {id:'polpamanga', cat:'cong', emoji:'🥭',nome:'Polpa de Manga',        unit:'500ml',          preco:10.00},
+  {id:'acerola',    cat:'cong', emoji:'🍒',nome:'Acerola Congelada',     unit:'500g',           preco:7.00},
+  {id:'aipim',      cat:'cong', emoji:'🥔',nome:'Aipim Limpo Congelado', unit:'por kg',         preco:7.00},
+  {id:'silv500',    cat:'mel',  emoji:'🍯',nome:'Mel Silvestre',         unit:'500g',           preco:29.50},
+  {id:'silv250',    cat:'mel',  emoji:'🍯',nome:'Mel Silvestre',         unit:'250g',           preco:17.00},
+  {id:'euca500',    cat:'mel',  emoji:'🍯',nome:'Mel Eucalipto',         unit:'500g',           preco:29.50},
+  {id:'euca250',    cat:'mel',  emoji:'🍯',nome:'Mel Eucalipto',         unit:'250g',           preco:17.00},
+  {id:'spray',      cat:'mel',  emoji:'💊',nome:'Spray de Própolis',     unit:'frasco',         preco:15.00},
+  {id:'extprop',    cat:'mel',  emoji:'🫙',nome:'Extrato de Própolis',   unit:'frasco',         preco:10.00},
+  {id:'xarope',     cat:'mel',  emoji:'🫙',nome:'Xarope (mel+própolis+ervas)',unit:'280g',      preco:21.00},
+  {id:'ovos12',     cat:'ovos', emoji:'🥚',nome:'Ovos Caipira',          unit:'12 unidades',    preco:14.00},
+  {id:'ovos20',     cat:'ovos', emoji:'🥚',nome:'Ovos Caipira',          unit:'20 unidades',    preco:23.00},
+  {id:'ovos30',     cat:'ovos', emoji:'🥚',nome:'Ovos Caipira',          unit:'30 unidades',    preco:35.00},
+];
+
+// ── STATE ─────────────────────────────────────────────────
+let produtos = loadProdutos();
+let cart = {};
+let editingId = null;
+let pfIsNew = false;
+
+function loadProdutos() {
+  try {
+    const s = localStorage.getItem('slp_produtos');
+    return s ? JSON.parse(s) : JSON.parse(JSON.stringify(PRODUTOS_DEFAULT));
+  } catch(e) { return JSON.parse(JSON.stringify(PRODUTOS_DEFAULT)); }
+}
+function saveProdutos() {
+  localStorage.setItem('slp_produtos', JSON.stringify(produtos));
+}
+
+// ── UTILS ─────────────────────────────────────────────────
+function fmt(v) { return 'R$ ' + Number(v).toFixed(2).replace('.', ','); }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── LOJA ──────────────────────────────────────────────────
+function renderLoja() {
+  const container = document.getElementById('loja-container');
+  let html = '';
+  CATEGORIAS.forEach(cat => {
+    const items = produtos.filter(p => p.cat === cat.id);
+    html += `
+      <section class="section">
+        <div class="section-header">
+          <div class="section-icon">${cat.icon}</div>
+          <h2 class="section-title">${cat.label}</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="products-grid">
+          ${items.length === 0
+            ? `<div class="empty-category">Nenhum produto nesta categoria</div>`
+            : items.map(p => `
+              <div class="product-card${cart[p.id]?' added':''}" id="card-${p.id}">
+                ${p.isNew ? '<div class="badge-new">🚨 Novo</div>' : ''}
+                <span class="product-emoji">${p.emoji}</span>
+                <div class="product-name">${p.nome}</div>
+                <div class="product-unit">${p.unit}</div>
+                <div class="product-bottom">
+                  <span class="product-price">${fmt(p.preco)}</span>
+                  <button class="btn-add" onclick="addToCart('${p.id}')">+</button>
+                </div>
+              </div>`).join('')}
+        </div>
+      </section>`;
+  });
+  container.innerHTML = html;
+}
+
+// ── CART ──────────────────────────────────────────────────
+function addToCart(id) {
+  const p = produtos.find(x => x.id === id);
+  if (!p) return;
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  const card = document.getElementById('card-' + id);
+  if (card) card.classList.add('added');
+  showToast(p.emoji + ' ' + p.nome + ' adicionado!');
+}
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+  cart[id] += delta;
+  if (cart[id] <= 0) delete cart[id];
+  updateCartUI();
+}
+function updateCartUI() {
+  const entries = Object.entries(cart);
+  const total = entries.reduce((s,[id,qty])=>{ const p=produtos.find(x=>x.id===id); return s+(p?p.preco*qty:0); },0);
+  const count = entries.reduce((s,[,v])=>s+v,0);
+  const countEl = document.getElementById('cart-count');
+  countEl.textContent = count;
+  countEl.classList.toggle('hidden', count === 0);
+  document.getElementById('cart-total').textContent = fmt(total);
+  const itemsEl = document.getElementById('cart-items');
+  if (count === 0) {
+    itemsEl.innerHTML = `<div class="cart-empty"><span>🛒</span><p>Seu carrinho está vazio</p></div>`;
+    return;
+  }
+  itemsEl.innerHTML = entries.map(([id,qty])=>{
+    const p = produtos.find(x=>x.id===id); if(!p)return'';
+    return `<div class="cart-item">
+      <span class="cart-item-emoji">${p.emoji}</span>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.nome} <span style="font-weight:400;color:#888">(${p.unit})</span></div>
+        <div class="cart-item-price">${fmt(p.preco*qty)}</div>
+      </div>
+      <div class="cart-item-controls">
+        <button class="qty-btn" onclick="changeQty('${id}',-1)">−</button>
+        <span class="qty-num">${qty}</span>
+        <button class="qty-btn" onclick="changeQty('${id}',1)">+</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function openCart()  { document.getElementById('cart-drawer').classList.add('show'); document.getElementById('overlay').classList.add('show'); document.body.style.overflow='hidden'; }
+function closeCart() { document.getElementById('cart-drawer').classList.remove('show'); document.getElementById('overlay').classList.remove('show'); document.body.style.overflow=''; }
+function openOrder() {
+  if (Object.values(cart).reduce((s,v)=>s+v,0)===0) { showToast('Adicione produtos ao carrinho!'); return; }
+  closeCart();
+  setTimeout(()=>{ document.getElementById('modal-overlay').classList.add('show'); document.body.style.overflow='hidden'; },200);
+}
+function closeOrder() { document.getElementById('modal-overlay').classList.remove('show'); document.body.style.overflow=''; }
+function sendOrder() {
+  const nome  = document.getElementById('f-nome').value.trim();
+  const whats = document.getElementById('f-whats').value.trim();
+  const end   = document.getElementById('f-end').value.trim();
+  const obs   = document.getElementById('f-obs').value.trim();
+  if (!nome||!whats||!end) { showToast('⚠️ Preencha nome, WhatsApp e endereço!'); return; }
+  const total = Object.entries(cart).reduce((s,[id,qty])=>{ const p=produtos.find(x=>x.id===id); return s+(p?p.preco*qty:0); },0);
+  const itens = Object.entries(cart).map(([id,qty])=>{ const p=produtos.find(x=>x.id===id); if(!p)return''; return `• ${p.nome} (${p.unit}) x${qty} — ${fmt(p.preco*qty)}`; }).filter(Boolean).join('\n');
+  const msg = `🌿 *NOVO PEDIDO - Sítio Lugar de Paz* 🌿\n\n👤 *Nome:* ${nome}\n📱 *WhatsApp:* ${whats}\n📍 *Endereço:* ${end}\n\n🛒 *Itens do pedido:*\n${itens}\n\n💰 *Total: ${fmt(total)}*\n${obs?'📝 *Obs:* '+obs:''}\n\n_Pedido feito pelo site do Sítio Lugar de Paz_`;
+  window.open('https://wa.me/'+WHATSAPP_NUM+'?text='+encodeURIComponent(msg),'_blank');
+  closeOrder();
+  cart={};
+  updateCartUI();
+  renderLoja();
+  showToast('✅ Pedido enviado com sucesso!');
+}
+
+// ── ADMIN LOGIN ───────────────────────────────────────────
+function openAdminLogin() {
+  document.getElementById('admin-pass-input').value='';
+  document.getElementById('login-error').classList.remove('show');
+  document.getElementById('admin-login-overlay').classList.add('show');
+  setTimeout(()=>document.getElementById('admin-pass-input').focus(),300);
+}
+function closeAdminLogin() { document.getElementById('admin-login-overlay').classList.remove('show'); }
+function doLogin() {
+  if (document.getElementById('admin-pass-input').value === ADMIN_PASSWORD) {
+    closeAdminLogin(); openAdmin();
+  } else {
+    document.getElementById('login-error').classList.add('show');
+    document.getElementById('admin-pass-input').value='';
+    document.getElementById('admin-pass-input').focus();
+  }
+}
+
+// ── ADMIN PANEL ───────────────────────────────────────────
+function openAdmin() { renderAdmin(); document.getElementById('admin-panel').classList.add('show'); document.body.style.overflow='hidden'; }
+function exitAdmin() { document.getElementById('admin-panel').classList.remove('show'); document.body.style.overflow=''; renderLoja(); }
+
+function renderAdmin() {
+  let html = '';
+  CATEGORIAS.forEach(cat => {
+    const items = produtos.filter(p=>p.cat===cat.id);
+    html += `
+      <div class="admin-section">
+        <div class="admin-section-header">
+          <h3>${cat.icon} ${cat.label}</h3>
+          <button class="btn-add-product" onclick="openProdForm(null,'${cat.id}')">+ Adicionar</button>
+        </div>
+        ${items.length===0
+          ? `<div class="admin-empty">Nenhum produto. Clique em + Adicionar.</div>`
+          : items.map(p=>`
+            <div class="admin-product-row">
+              <span class="admin-prod-emoji">${p.emoji}</span>
+              <div class="admin-prod-info">
+                <div class="admin-prod-name">${p.nome}${p.isNew?' <span style="font-size:9px;background:var(--laranja-terra);color:white;padding:1px 5px;border-radius:4px;margin-left:4px;vertical-align:middle;">NOVO</span>':''}</div>
+                <div class="admin-prod-sub">${p.unit}</div>
+              </div>
+              <span class="admin-prod-price">${fmt(p.preco)}</span>
+              <div class="admin-row-btns">
+                <button class="btn-edit-prod" onclick="openProdForm('${p.id}')">✏️</button>
+                <button class="btn-del-prod" onclick="deleteProduct('${p.id}')">🗑️</button>
+              </div>
+            </div>`).join('')}
+      </div>`;
+  });
+  html += `<button class="admin-reset-btn" onclick="resetToDefault()">🔄 Restaurar produtos padrão</button>`;
+  document.getElementById('admin-content').innerHTML = html;
+}
+
+// ── PRODUCT FORM ──────────────────────────────────────────
+function openProdForm(id, defaultCat) {
+  editingId = id; pfIsNew = false;
+  document.getElementById('pf-new-toggle').classList.remove('on');
+  if (id) {
+    const p = produtos.find(x=>x.id===id); if(!p)return;
+    document.getElementById('prod-form-title').textContent = '✏️ Editar Produto';
+    document.getElementById('pf-emoji').value = p.emoji;
+    document.getElementById('pf-nome').value  = p.nome;
+    document.getElementById('pf-unit').value  = p.unit;
+    document.getElementById('pf-preco').value = p.preco;
+    document.getElementById('pf-cat').value   = p.cat;
+    pfIsNew = !!p.isNew;
+    if (pfIsNew) document.getElementById('pf-new-toggle').classList.add('on');
+  } else {
+    document.getElementById('prod-form-title').textContent = '➕ Novo Produto';
+    document.getElementById('pf-emoji').value = '';
+    document.getElementById('pf-nome').value  = '';
+    document.getElementById('pf-unit').value  = '';
+    document.getElementById('pf-preco').value = '';
+    document.getElementById('pf-cat').value   = defaultCat||'horti';
+  }
+  document.getElementById('prod-form-overlay').classList.add('show');
+}
+function closeProdForm() { document.getElementById('prod-form-overlay').classList.remove('show'); }
+function toggleNew() { pfIsNew=!pfIsNew; document.getElementById('pf-new-toggle').classList.toggle('on',pfIsNew); }
+function saveProduct() {
+  const emoji = document.getElementById('pf-emoji').value.trim()||'📦';
+  const nome  = document.getElementById('pf-nome').value.trim();
+  const unit  = document.getElementById('pf-unit').value.trim();
+  const preco = parseFloat(document.getElementById('pf-preco').value);
+  const cat   = document.getElementById('pf-cat').value;
+  if (!nome||isNaN(preco)) { showToast('⚠️ Preencha nome e preço!'); return; }
+  if (editingId) {
+    const idx = produtos.findIndex(x=>x.id===editingId);
+    if (idx>-1) produtos[idx] = {...produtos[idx], emoji,nome,unit,preco,cat,isNew:pfIsNew};
+  } else {
+    produtos.push({id:'prod_'+Date.now(),cat,emoji,nome,unit,preco,isNew:pfIsNew});
+  }
+  saveProdutos(); closeProdForm(); renderAdmin();
+  showToast(editingId?'✅ Produto atualizado!':'✅ Produto adicionado!');
+}
+function deleteProduct(id) {
+  if (!confirm('Remover este produto?')) return;
+  produtos = produtos.filter(p=>p.id!==id);
+  saveProdutos(); renderAdmin();
+  showToast('🗑️ Produto removido!');
+}
+function resetToDefault() {
+  if (!confirm('Restaurar todos os produtos originais? Alterações serão perdidas.')) return;
+  produtos = JSON.parse(JSON.stringify(PRODUTOS_DEFAULT));
+  saveProdutos(); renderAdmin();
+  showToast('✅ Produtos restaurados!');
+}
+
+// ── INIT ──────────────────────────────────────────────────
+renderLoja();
+updateCartUI();
+</script>
+</body>
+</html>
